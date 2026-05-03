@@ -1,0 +1,106 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miniweb de prueba</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --accent: #22c55e;
+      --accent2: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1e293b, var(--bg));
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: min(100%, 520px);
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+    }
+    p {
+      margin: 0 0 22px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 16px 26px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #06240f;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 10px 25px rgba(34,197,94,0.28);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    button:hover { transform: translateY(-1px) scale(1.01); }
+    button:active { transform: scale(0.98); }
+    .out {
+      margin-top: 22px;
+      min-height: 48px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fef08a;
+    }
+    .note {
+      margin-top: 18px;
+      font-size: .9rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Miniweb de prueba 😎</h1>
+    <p>Botón tonto, despliegue serio. Si esto se publica bien, luego hacemos la app útil.</p>
+    <button id="pedoBtn">Sentir un pedete</button>
+    <div class="out" id="salida"></div>
+    <div class="note">Prueba rápida para móvil · ALEX & Boss</div>
+  </main>
+
+  <script>
+    const frases = [
+      '💨 Pedete detectado con honores.',
+      '😌 Vibración espiritual completada.',
+      '🫡 El botón funciona. Ya no hay excusas.',
+      '😂 Tu hijo acaba de validar el MVP más absurdo del año.',
+      '🚀 Publicar esto ya sería medio camino hecho.'
+    ];
+    const salida = document.getElementById('salida');
+    document.getElementById('pedoBtn').addEventListener('click', () => {
+      const frase = frases[Math.floor(Math.random() * frases.length)];
+      salida.textContent = frase;
+      if (navigator.vibrate) navigator.vibrate([60, 40, 90]);
+    });
+  </script>
+</body>
+</html>
+```
+
+Luego:
+- nombre del archivo: **`index.html`**
+- y abajo: **Commit changes**
+
+Cuando lo hagas, me dices **“hecho”**.
